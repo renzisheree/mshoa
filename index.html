@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thử Thách 12 Câu Ngữ Pháp</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #eef2f3; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        #game-box { background: #fff; width: 90%; max-width: 500px; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); text-align: center; }
+        .progress { color: #888; font-size: 0.9rem; margin-bottom: 10px; }
+        .question { font-size: 1.3rem; font-weight: bold; color: #2c3e50; margin-bottom: 25px; min-height: 60px; }
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        button { padding: 15px; font-size: 1rem; cursor: pointer; border: 2px solid #3498db; border-radius: 8px; background: #fff; color: #3498db; font-weight: bold; transition: 0.2s; }
+        button:hover { background: #3498db; color: #fff; }
+        #result { margin-top: 20px; font-weight: bold; height: 30px; font-size: 1.1rem; }
+        .score-text { color: #27ae60; font-size: 1.2rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="game-box">
+    <div class="progress">Câu hỏi: <span id="current-num">1</span>/12</div>
+    <div id="question" class="question">Đang tải...</div>
+    <div class="options" id="options"></div>
+    <div id="result"></div>
+    <div id="score-display" class="score-text"></div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "1. I (play) ______ soccer yesterday.", a: "played", opts: ["played", "play", "did played", "plays"] },
+        { q: "2. She (not/wash) ______ her hands.", a: "didn't wash", opts: ["didn't wash", "didn't washed", "not wash", "washes"] },
+        { q: "3. They (listen) ______ to music last night.", a: "listened", opts: ["listen", "listened", "did listened", "listening"] },
+        { q: "4. We (not/help) ______ the teacher.", a: "didn't help", opts: ["not help", "didn't helped", "didn't help", "helped"] },
+        { q: "5. He (brush) ______ his teeth this morning.", a: "brushed", opts: ["brush", "brushes", "brushed", "did brush"] },
+        { q: "6. The boy (look) ______ at the stars.", a: "looked", opts: ["looking", "looked", "look", "looks"] },
+        { q: "7. I (not/cook) ______ dinner yesterday.", a: "didn't cook", opts: ["didn't cook", "didn't cooked", "not cook", "cooked"] },
+        { q: "8. You (wait) ______ for the bus for 10 minutes.", a: "waited", opts: ["wait", "waited", "did wait", "waiting"] },
+        { q: "9. They (not/open) ______ the window.", a: "didn't open", opts: ["didn't opened", "don't open", "didn't open", "not open"] },
+        { q: "10. She (dance) ______ at the party.", a: "danced", opts: ["danced", "dance", "dances", "did danced"] },
+        { q: "11. He (not/smile) ______ at me.", a: "didn't smile", opts: ["doesn't smile", "didn't smile", "didn't smiled", "not smile"] },
+        { q: "12. We (talk) ______ to our friends.", a: "talked", opts: ["talks", "talk", "talking", "talked"] }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function showQuestion() {
+        if (index < quizData.length) {
+            document.getElementById('current-num').innerText = index + 1;
+            const item = quizData[index];
+            document.getElementById('question').innerText = item.q;
+            const optsBox = document.getElementById('options');
+            optsBox.innerHTML = "";
+            document.getElementById('result').innerText = "";
+
+            item.opts.sort(() => Math.random() - 0.5).forEach(o => {
+                const b = document.createElement('button');
+                b.innerText = o;
+                b.onclick = () => check(o);
+                optsBox.appendChild(b);
+            });
+        } else {
+            finish();
+        }
+    }
+
+    function check(choice) {
+        const res = document.getElementById('result');
+        if (choice === quizData[index].a) {
+            score++;
+            res.innerText = "Chính xác! ✨";
+            res.style.color = "#27ae60";
+        } else {
+            res.innerText = "Sai rồi! Đáp án là: " + quizData[index].a;
+            res.style.color = "#e74c3c";
+        }
+        index++;
+        setTimeout(showQuestion, 1200);
+    }
+
+    function finish() {
+        const box = document.getElementById('game-box');
+        let rank = score > 9 ? "Tuyệt vời! 🏆" : "Cố gắng thêm nhé! 💪";
+        box.innerHTML = `<h2>Kết quả cuối cùng</h2>
+                         <div class='score-text'>${score}/12 câu đúng</div>
+                         <p>${rank}</p>
+                         <button onclick="location.reload()">Chơi lại</button>`;
+    }
+
+    showQuestion();
+</script>
+</body>
+</html>
